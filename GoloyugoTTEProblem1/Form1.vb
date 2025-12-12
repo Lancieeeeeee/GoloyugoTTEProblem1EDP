@@ -55,7 +55,7 @@ Public Class Form1
                 cmd.Parameters.AddWithValue("@genre", cmbGenre.Text)
                 cmd.Parameters.AddWithValue("@duration", txtSeconds.Text)
                 cmd.Parameters.AddWithValue("@artist", txtArtist.Text)
-                cmd.Parameters.AddWithValue("@id", selectedID)
+                cmd.Parameters.AddWithValue("@id", txtID.Text)
                 cmd.ExecuteNonQuery()
             End Using
         End Using
@@ -84,5 +84,16 @@ Public Class Form1
 
         MessageBox.Show("Record deleted successfully!")
         LoadData()
+    End Sub
+
+    Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellContentClick
+        If e.RowIndex >= 0 Then
+            Dim row As DataGridViewRow = DataGridView1.Rows(e.RowIndex)
+            txtID.Text = row.Cells("Id").Value.ToString()
+            txtTrackTitle.Text = row.Cells("Title").Value.ToString()
+            txtArtist.Text = row.Cells("Artist").Value.ToString()
+            cmbGenre.Text = row.Cells("Genre").Value.ToString()
+            txtSeconds.Text = row.Cells("Duration").Value.ToString()
+        End If
     End Sub
 End Class
